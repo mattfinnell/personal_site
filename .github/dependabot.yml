@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  # ── Site dependencies (React/Vite/TS, pnpm) ─────────────────────────────
+  - package-ecosystem: "npm"
+    directory: "/site"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      site-dependencies:
+        patterns: ["*"]
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "chore(site)"
+
+  # ── GitHub Actions (pin-bumping for .github/workflows/*.yml) ────────────
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      actions-dependencies:
+        patterns: ["*"]
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "chore(ci)"
