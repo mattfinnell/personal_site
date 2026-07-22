@@ -1,0 +1,102 @@
+{
+  "name": "Personal Site Devcontainer",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  // ── Features ────────────────────────────────────────────────────────────────
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "configureZshAsDefaultShell": true,
+      "username": "vscode"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/aws-cli:1": {},
+    "ghcr.io/devcontainers-extra/features/pulumi:1": {},
+    "ghcr.io/devcontainers-extra/features/pre-commit:2": {},
+    "ghcr.io/devcontainers-extra/features/pnpm:2": {},
+    "ghcr.io/devcontainers-extra/features/typescript:2": {}
+  },
+
+  "initializeCommand": "bash .devcontainer/initialize.sh",
+
+  // ── Host passthrough mounts ─────────────────────────────────────────────────
+  "mounts": [
+    "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh-localhost,type=bind,readonly",
+    "source=${localEnv:HOME}/.zshrc,target=/home/vscode/.zshrc-host,type=bind,readonly",
+    "source=${localEnv:HOME}/.oh-my-zsh,target=/home/vscode/.oh-my-zsh-host,type=bind,readonly",
+    "source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind",
+    "source=${localEnv:HOME}/.claude.json,target=/home/vscode/.claude.json-host,type=bind,readonly",
+    "source=${localEnv:HOME}/.aws,target=/home/vscode/.aws,type=bind",
+    "source=${localEnv:HOME}/.pulumi,target=/home/vscode/.pulumi,type=bind",
+    "source=${localEnv:HOME}/.config/gh,target=/home/vscode/.config/gh,type=bind"
+  ],
+
+  // ── VS Code ─────────────────────────────────────────────────────────────────
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "oderwat.indent-rainbow",   // indent rainbow
+        "aaron-bond.better-comments", // better-comments
+        "usernamehw.errorlens",      // errorlens
+        "redhat.vscode-yaml",        // YAML
+        "mikestead.dotenv",          // .env syntax highlighting
+        "gruntfuss.todo-tree",       // TODO/FIXME tracking
+        "anthropic.claude-code"      // Claude
+      ],
+      "settings": {
+        // format + organize imports on every save
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": "explicit"
+        },
+
+        // ── General editor hygiene (language-agnostic) ─────────────────────────
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "files.eol": "\n",
+
+        // use the host's zsh as the integrated terminal shell
+        "terminal.integrated.defaultProfile.linux": "zsh",
+
+        // indent-rainbow appearance (matches the other templates)
+        "indentRainbow.indicatorStyle": "light",
+        "indentRainbow.lightIndicatorStyleLineWidth": 1,
+        "indentRainbow.colors": [
+          "rgba(255,255,64,0.2)",
+          "rgba(127,255,127,0.2)",
+          "rgba(255,127,255,0.2)",
+          "rgba(79,236,236,0.2)"
+        ],
+
+        // ── File associations ───────────────────────────────────────────────────
+        "files.associations": {
+          ".env*": "dotenv",
+          "docker-compose*.yml": "dockercompose"
+        },
+        "[python]": {
+          "editor.formatOnSave": true,
+          "editor.tabSize": 4
+          // "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+
+        // ── Search exclusions (common build/cache junk across ecosystems) ───────
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/__pycache__": true,
+          "**/.mypy_cache": true,
+          "**/.ruff_cache": true,
+          "**/.venv": true,
+          "**/build": true,
+          "**/dist": true
+        }
+      }
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "remoteUser": "vscode"
+}

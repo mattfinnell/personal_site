@@ -1,0 +1,24 @@
+# Language-agnostic starter ignores. Add language-specific entries
+# (Python __pycache__, Go bin/, etc.) per project as needed.
+
+# Node / TypeScript / pnpm
+node_modules/
+dist/
+build/
+out/
+*.tsbuildinfo
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
