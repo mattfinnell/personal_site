@@ -1,0 +1,10 @@
+@use '../styles/mixins' as *;
+
+.section {
+  @include reveal-transition;
+}
+
+.isVisible {
+  opacity: 1;
+  transform: none;
+}

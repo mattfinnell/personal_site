@@ -1,0 +1,54 @@
+// Fade/slide-in transition applied by RevealSection; kept separate from
+// section box-model (padding/border) so per-section overrides (e.g. Hero)
+// never have to fight a shared class for specificity.
+@mixin reveal-transition {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+@mixin section-padding {
+  padding: clamp(44px, 6vw, 80px) 0;
+  border-top: 1px solid var(--line-2);
+}
+
+@mixin section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 16px;
+}
+
+@mixin heading-2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(28px, 3.4vw, 42px);
+  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 20ch;
+}
+
+@mixin body-text {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 54ch;
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+}
+
+@mixin btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 11px 18px;
+  border-radius: 4px;
+}

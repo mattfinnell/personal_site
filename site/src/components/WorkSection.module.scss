@@ -1,0 +1,30 @@
+@use '../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+}
+
+.kicker {
+  @include section-kicker;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background: var(--rust);
+}
+
+.heading {
+  @include heading-2;
+}
+
+.body {
+  @include body-text;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}

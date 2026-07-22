@@ -1,11 +1,4 @@
 #!/usr/bin/env bash
-# Runs once on devcontainer creation (postCreateCommand). Idempotent, so it is
-# safe to re-run. Executes from the workspace folder (/workspaces/<repo>).
-#
-# Generalized from the clazzziks template: installs the Claude CLI, brings the
-# host's SSH keys / zsh / Oh My Zsh into the container, and wires up git +
-# pre-commit. Nothing here is repo-specific — the git remote name is derived
-# from the workspace folder.
 set -u
 
 REPO_NAME="$(basename "$PWD")"

@@ -1,0 +1,73 @@
+@use '../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+}
+
+.kicker {
+  @include section-kicker;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background: var(--rust);
+  transform: rotate(45deg);
+}
+
+.heading {
+  @include heading-2;
+}
+
+.body {
+  @include body-text;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 11px;
+  border: 1px solid var(--line-2);
+  color: var(--ink);
+  border-radius: 4px;
+}
+
+.chipFillRust {
+  background: var(--rust);
+  color: var(--paper-2);
+  border: none;
+}
+
+.chipFillPine {
+  background: var(--pine);
+  color: var(--paper-2);
+  border: none;
+}
+
+.chipDiamond {
+  width: 7px;
+  height: 7px;
+  background: var(--paper-2);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  margin-top: 14px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

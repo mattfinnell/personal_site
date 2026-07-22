@@ -1,0 +1,119 @@
+@use '../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+}
+
+.kicker {
+  @include section-kicker;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rust);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(26px, 5vw, 64px);
+  align-items: center;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heading {
+  @include heading-2;
+  font-size: clamp(28px, 3.4vw, 42px);
+}
+
+.body {
+  @include body-text;
+}
+
+.strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+
+  i {
+    display: block;
+    width: 4px;
+    height: 100%;
+    background: var(--rust);
+    border-radius: 1px;
+    transform-origin: bottom;
+    animation: tp-eq 0.9s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.15s;
+    }
+    &:nth-child(4) {
+      animation-delay: 0.45s;
+    }
+  }
+}
+
+@keyframes tp-eq {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eqRow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.eqLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.ctaRow {
+  margin-top: 26px;
+}
+
+.btn {
+  @include btn;
+  background: var(--rust);
+  color: var(--paper-2);
+  transition: filter 0.2s ease;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.playerFrame {
+  background: var(--paper-2);
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  padding: 10px;
+
+  iframe {
+    border-radius: 3px;
+    display: block;
+    width: 100%;
+  }
+}

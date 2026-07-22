@@ -1,0 +1,98 @@
+.card {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: var(--paper-2);
+  border: 1px solid var(--line-2);
+  border-top: 3px solid var(--rust);
+  border-radius: 4px;
+  padding: 18px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.isLink:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(38, 34, 26, 0.14);
+}
+
+.rust {
+  border-top-color: var(--rust);
+
+  .eyebrow,
+  .icon {
+    color: var(--rust);
+  }
+}
+
+.pine {
+  border-top-color: var(--pine);
+
+  .eyebrow,
+  .icon {
+    color: var(--pine);
+  }
+}
+
+.ink {
+  border-top-color: var(--ink);
+
+  .eyebrow,
+  .icon {
+    color: var(--ink);
+  }
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+}
+
+.description {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.tagRow {
+  display: flex;
+  gap: 7px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 9px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-soft);
+  border-radius: 3px;
+}
+
+.tagFill {
+  background: color-mix(in srgb, var(--rust) 16%, transparent);
+  color: var(--rust);
+  border: none;
+}
+
+.tagOutlineInk {
+  border-color: var(--ink);
+  color: var(--ink);
+}

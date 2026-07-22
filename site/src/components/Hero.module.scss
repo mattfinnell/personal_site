@@ -1,0 +1,94 @@
+@use '../styles/mixins' as *;
+
+.hero {
+  padding: clamp(52px, 8vw, 104px) 0 clamp(40px, 6vw, 80px);
+  border-top: none;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 22px;
+}
+
+.kickerTri {
+  width: 26px;
+  height: 8px;
+  background: var(--rust);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(42px, 6.4vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0;
+  max-width: 15ch;
+}
+
+.lede {
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.62;
+  max-width: 56ch;
+  margin: 24px 0 0;
+  color: var(--ink-soft);
+}
+
+.ridgeline {
+  width: 100%;
+  max-width: 560px;
+  height: 64px;
+  margin-top: 30px;
+  display: block;
+}
+
+.dash {
+  animation: tp-dash 8s linear infinite;
+}
+
+@keyframes tp-dash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+.ctaRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.btn {
+  @include btn;
+}
+
+.btnPrimary {
+  background: var(--rust);
+  color: var(--paper-2);
+  transition: transform 0.2s ease, filter 0.2s ease;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
+}
+
+.btnOutline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--rust);
+  }
+}

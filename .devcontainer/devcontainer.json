@@ -1,6 +1,7 @@
 {
   "name": "Personal Site Devcontainer",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "runArgs": ["-p", "5175:5175"],
 
   // ── Features ────────────────────────────────────────────────────────────────
   "features": {
@@ -96,7 +97,10 @@
       }
     }
   },
-
+  "forwardPorts": [5175],
+  "portsAttributes": {
+    "5175": { "label": "Personal Site", "onAutoForward": "notify" }
+  },
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "remoteUser": "vscode"
 }

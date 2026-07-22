@@ -1,0 +1,47 @@
+@use './variables';
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background-color: var(--paper);
+  background-image: repeating-radial-gradient(circle at 80% 8%, transparent 0 44px, var(--line) 44px 45px),
+    repeating-radial-gradient(circle at 8% 78%, transparent 0 52px, var(--line) 52px 53px),
+    repeating-radial-gradient(circle at 50% 130%, transparent 0 60px, var(--line) 60px 61px);
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  position: relative;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+  position: relative;
+  z-index: 1;
+}

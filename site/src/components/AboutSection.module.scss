@@ -1,0 +1,39 @@
+@use '../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+}
+
+.kicker {
+  @include section-kicker;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background: var(--rust);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(28px, 3.6vw, 46px);
+  letter-spacing: -0.025em;
+  margin: 0;
+  max-width: 22ch;
+}
+
+.body {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 56ch;
+  margin: 18px 0 0;
+  color: var(--ink-soft);
+}
+
+.linkGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 11px;
+  margin-top: 32px;
+}
