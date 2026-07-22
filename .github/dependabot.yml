@@ -1,0 +1,38 @@
+version: 2
+
+updates:
+  # ── Site dependencies (React/Vite/TS, pnpm) ─────────────────────────────
+  - package-ecosystem: "npm"
+    directory: "/site"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      site-dependencies:
+        patterns: ["*"]
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "chore(site)"
+
+  # ── Devcontainer base image ──────────────────────────────────────────────
+  - package-ecosystem: "docker"
+    directory: "/.devcontainer"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels: ["dependencies", "devcontainer"]
+    commit-message:
+      prefix: "chore(devcontainer)"
+
+  # ── GitHub Actions (pin-bumping for .github/workflows/*.yml) ────────────
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      actions-dependencies:
+        patterns: ["*"]
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "chore(ci)"
