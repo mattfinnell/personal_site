@@ -23,6 +23,9 @@
   letter-spacing: 0.02em;
   cursor: grab;
   flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
 
   &:active {
     cursor: grabbing;
