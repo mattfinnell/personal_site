@@ -1,0 +1,9 @@
+.trash {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft, #6c6555);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}

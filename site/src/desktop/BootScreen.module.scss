@@ -1,0 +1,30 @@
+.boot {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  border: none;
+  background: #000;
+  color: #33ff66;
+  text-align: left;
+  padding: 32px;
+  cursor: pointer;
+}
+
+.text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cursor {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

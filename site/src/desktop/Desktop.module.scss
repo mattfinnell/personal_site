@@ -1,0 +1,17 @@
+.desktop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6b5b95 0%, #6c92bf 45%, #4fb8a4 100%);
+  font-family: var(--font-mono);
+}
+
+.icons {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1;
+}

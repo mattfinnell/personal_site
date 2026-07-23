@@ -1,0 +1,38 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #1a1a1a;
+  background: #ece9e4;
+  box-shadow: inset 1px 1px 0 #fff;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+
+  &:hover {
+    background: #ddd8ce;
+  }
+}
+
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  font-size: 22px;
+  background: linear-gradient(135deg, #6b5b95, #4fb8a4);
+  color: #fff;
+}
+
+.caption {
+  text-align: center;
+}

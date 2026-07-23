@@ -1,0 +1,23 @@
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.frame {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: #fff;
+  background: linear-gradient(135deg, #6b5b95, #4fb8a4);
+}
+
+.caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
