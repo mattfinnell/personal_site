@@ -1,0 +1,56 @@
+// Shared palette + frame mixins for the Emerald-style UI.
+// Everything in here is authored in *logical* GBA pixels (240x160 screen);
+// the root scales the whole screen up with a transform.
+
+$screen-w: 240px;
+$screen-h: 160px;
+
+$ink: #383838;
+$ink-soft: #6b6b6b;
+$shadow: #b8b0a0;
+
+$box-light: #f8f8f8;
+$box-mid: #e8e8e0;
+$frame-outer: #384868;
+$frame-mid: #5878a8;
+$frame-inner: #98b8e0;
+
+$accent: #d84838;
+$accent-dark: #a03028;
+$leaf: #3f8a4a;
+$sea: #3d7fd6;
+
+@mixin pixel-text($size: 6px, $height: 10px) {
+  font-family: 'Press Start 2P', 'Space Mono', monospace;
+  font-size: $size;
+  line-height: $height;
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+// The classic double-bordered white box: dark outline, blue inner rule.
+@mixin box($pad: 6px) {
+  background: linear-gradient(180deg, $box-light 0%, $box-light 70%, $box-mid 100%);
+  border: 2px solid $frame-outer;
+  box-shadow:
+    inset 0 0 0 1px $box-light,
+    inset 0 0 0 3px $frame-mid,
+    inset 0 0 0 4px $box-light,
+    0 2px 0 rgba(0, 0, 0, 0.35);
+  padding: $pad;
+  color: $ink;
+}
+
+// Selection cursor that sits to the left of the highlighted row.
+@mixin cursor {
+  content: '\25B6';
+  position: absolute;
+  left: 2px;
+  color: $accent;
+}
+
+@mixin crisp {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}

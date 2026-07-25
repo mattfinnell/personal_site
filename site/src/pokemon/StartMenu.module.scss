@@ -1,0 +1,47 @@
+@use './gba' as gba;
+
+.menu {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 86px;
+  z-index: 40;
+  @include gba.box(6px);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding: 3px 0 3px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: gba.$ink;
+  @include gba.pixel-text(7px, 9px);
+
+  &:focus-visible {
+    outline: 1px dotted gba.$frame-outer;
+  }
+}
+
+.active::before {
+  @include gba.cursor;
+  font-size: 6px;
+  top: 4px;
+}
+
+.blurb {
+  margin: 4px 0 0;
+  padding-top: 4px;
+  border-top: 1px solid gba.$frame-inner;
+  color: gba.$ink-soft;
+  @include gba.pixel-text(5px, 8px);
+}

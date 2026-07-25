@@ -12,11 +12,22 @@ npm-debug.log*
 pnpm-debug.log*
 yarn-error.log*
 
+# Build tool caches
+.vite/
+.cache/
+vite.config.*.timestamp-*
+coverage/
+*.log
+
 # Editor / OS
 .vscode/*
 !.vscode/extensions.json
+.idea/
 .DS_Store
 Thumbs.db
+
+# Local scratch: working notes, screen recordings, anything not meant to ship
+.notes/
 
 # Env / secrets
 .env

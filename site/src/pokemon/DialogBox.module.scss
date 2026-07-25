@@ -1,0 +1,38 @@
+@use './gba' as gba;
+
+.box {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  height: 52px;
+  z-index: 30;
+  @include gba.box(6px);
+}
+
+.text {
+  margin: 0;
+  white-space: pre-wrap;
+  @include gba.pixel-text(6px, 11px);
+}
+
+.arrow {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 0;
+  height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 4px solid gba.$frame-outer;
+  animation: bob 0.5s steps(2) infinite;
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(2px);
+  }
+}

@@ -1,0 +1,317 @@
+@use '../gba' as gba;
+
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #d8e8f8 0%, #b8d0ec 100%);
+  color: gba.$ink;
+}
+
+.titleBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  background: gba.$frame-outer;
+  color: #f8f8f8;
+  @include gba.pixel-text(7px, 10px);
+}
+
+.closeBtn {
+  border: 0;
+  background: none;
+  color: #98b8e0;
+  cursor: pointer;
+  padding: 0;
+  @include gba.pixel-text(5px, 8px);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 5px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* --- list rows ---------------------------------------------------------- */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.row {
+  position: relative;
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 5px 6px 5px 13px;
+  border: 1px solid gba.$frame-mid;
+  border-radius: 2px;
+  background: gba.$box-light;
+  cursor: pointer;
+  color: gba.$ink;
+  @include gba.pixel-text(6px, 9px);
+
+  &:focus-visible {
+    outline: 1px dotted gba.$frame-outer;
+  }
+}
+
+.rowActive {
+  background: #fff8d8;
+  border-color: gba.$accent;
+
+  &::before {
+    @include gba.cursor;
+    top: 5px;
+    font-size: 6px;
+  }
+}
+
+.rowMeta {
+  display: block;
+  margin-top: 3px;
+  color: gba.$ink-soft;
+  @include gba.pixel-text(5px, 8px);
+}
+
+.detail {
+  margin-top: 5px;
+  @include gba.box(6px);
+}
+
+.detailText {
+  margin: 0;
+  white-space: pre-wrap;
+  @include gba.pixel-text(5px, 9px);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.tag {
+  padding: 2px 3px;
+  border: 1px solid gba.$frame-mid;
+  background: gba.$frame-inner;
+  color: gba.$frame-outer;
+  @include gba.pixel-text(5px, 6px);
+}
+
+.tagFill {
+  background: gba.$accent;
+  border-color: gba.$accent-dark;
+  color: #fff;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 4px;
+  background: gba.$accent;
+  border: 1px solid gba.$accent-dark;
+  color: #fff;
+  text-decoration: none;
+  @include gba.pixel-text(5px, 7px);
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: gba.$ink-soft;
+  @include gba.pixel-text(5px, 8px);
+}
+
+/* --- stat bars (snow + trainer) ----------------------------------------- */
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  @include gba.pixel-text(5px, 8px);
+}
+
+.statLabel {
+  width: 46px;
+  flex: none;
+  color: gba.$ink-soft;
+}
+
+.bar {
+  flex: 1;
+  height: 5px;
+  background: #fff;
+  border: 1px solid gba.$frame-outer;
+}
+
+.barFill {
+  height: 100%;
+  background: linear-gradient(180deg, #78d858 0%, #38a038 100%);
+}
+
+/* --- trainer card ------------------------------------------------------- */
+
+.card {
+  padding: 6px;
+  border: 2px solid gba.$frame-outer;
+  border-radius: 2px;
+  background: linear-gradient(160deg, #f8a838 0%, #e88028 60%, #d86828 100%);
+  box-shadow: inset 0 0 0 1px #ffd8a0;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: #2c2410;
+  @include gba.pixel-text(6px, 9px);
+}
+
+.cardName {
+  margin: 4px 0 0;
+  color: #fff;
+  text-shadow: 1px 1px 0 #a04818;
+  @include gba.pixel-text(9px, 12px);
+}
+
+.cardRows {
+  margin-top: 5px;
+  display: grid;
+  gap: 2px;
+}
+
+.cardRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 3px;
+  background: rgba(255, 255, 255, 0.65);
+  color: gba.$ink;
+  @include gba.pixel-text(5px, 8px);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 6px;
+}
+
+.badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #7a4a18;
+  background: radial-gradient(circle at 6px 6px, #fff 0 2px, #f2c94c 2px 6px, #c08820 6px);
+  display: grid;
+  place-items: center;
+  color: #5a3a10;
+  @include gba.pixel-text(5px, 5px);
+}
+
+.badgeEmpty {
+  background: rgba(255, 255, 255, 0.28);
+  border-style: dashed;
+  color: rgba(90, 58, 16, 0.55);
+}
+
+/* --- music ------------------------------------------------------------- */
+
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 22px;
+  margin: 6px 0;
+}
+
+.eqBar {
+  width: 4px;
+  background: gba.$accent;
+  animation: bounce 0.6s steps(3) infinite alternate;
+}
+
+@keyframes bounce {
+  from {
+    height: 15%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+/* --- photo tiles -------------------------------------------------------- */
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.photo {
+  aspect-ratio: 1;
+  border: 1px solid gba.$frame-outer;
+  background: linear-gradient(180deg, #bcd8f0 0 55%, #f4f8fc 55% 100%);
+  position: relative;
+  display: grid;
+  align-content: end;
+  padding: 2px;
+  color: gba.$frame-outer;
+  @include gba.pixel-text(4px, 6px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 22%;
+    height: 40%;
+    background: linear-gradient(160deg, #f8fbff 0 40%, #cfe0f0 40% 100%);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+/* --- gym pages ---------------------------------------------------------- */
+
+.gymHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.gymType {
+  padding: 2px 3px;
+  background: gba.$frame-outer;
+  color: #fff;
+  @include gba.pixel-text(5px, 7px);
+}
+
+.gymBadge {
+  color: gba.$accent-dark;
+  @include gba.pixel-text(5px, 7px);
+}
+
+.sectionLabel {
+  margin: 6px 0 3px;
+  color: gba.$ink-soft;
+  @include gba.pixel-text(5px, 8px);
+}

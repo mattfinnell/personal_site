@@ -1,0 +1,116 @@
+@use './gba' as gba;
+
+.title {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(180deg, #1b3a5c 0%, #2f6f9c 55%, #4aa8b8 100%);
+  @include gba.crisp;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ridge,
+.ridgeBack {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  bottom: 0;
+  height: 70px;
+  background: #1d5c4a;
+  clip-path: polygon(0 100%, 12% 42%, 26% 66%, 44% 24%, 58% 54%, 74% 30%, 88% 62%, 100% 40%, 100% 100%);
+}
+
+.ridgeBack {
+  bottom: 24px;
+  height: 60px;
+  background: #2a7a5e;
+  opacity: 0.65;
+  clip-path: polygon(0 100%, 16% 54%, 32% 30%, 50% 62%, 66% 26%, 84% 58%, 100% 34%, 100% 100%);
+}
+
+.super {
+  position: relative;
+  margin: 16px 0 0;
+  color: #cfe8ff;
+  @include gba.pixel-text(6px, 8px);
+}
+
+.logo {
+  position: relative;
+  margin: 6px 0 0;
+  display: grid;
+  gap: 3px;
+}
+
+.logoMain {
+  color: #f8f8d8;
+  text-shadow:
+    1px 1px 0 #1b3a5c,
+    2px 2px 0 #0d1f33;
+  @include gba.pixel-text(16px, 18px);
+}
+
+.logoSub {
+  color: #58d8a0;
+  text-shadow: 1px 1px 0 #14402f;
+  @include gba.pixel-text(9px, 11px);
+}
+
+.hero {
+  position: relative;
+  margin-top: 12px;
+  display: grid;
+  place-items: center;
+  animation: stroll 3s steps(1) infinite alternate;
+}
+
+@keyframes stroll {
+  from {
+    transform: translateX(-24px);
+  }
+  to {
+    transform: translateX(24px);
+  }
+}
+
+.press {
+  position: relative;
+  margin: 10px 0 0;
+  display: inline-block;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 1px 1px 0 #14304a;
+  animation: blink 1s steps(2) infinite;
+  @include gba.pixel-text(8px, 10px);
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.15;
+  }
+}
+
+.credits {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: #bcd8ec;
+  @include gba.pixel-text(4px, 6px);
+}
