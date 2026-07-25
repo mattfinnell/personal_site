@@ -1,6 +1,16 @@
 export type Dir = 'up' | 'down' | 'left' | 'right';
 
-export type PanelId = 'work' | 'snow' | 'music' | 'links' | 'trainer' | 'gym' | 'gymList' | 'festivals' | 'map';
+export type PanelId =
+  | 'work'
+  | 'snow'
+  | 'music'
+  | 'links'
+  | 'trainer'
+  | 'gym'
+  | 'gymList'
+  | 'festivals'
+  | 'map'
+  | 'transit';
 
 /** Single-character tile codes used by the region map. */
 export type TileCode =
@@ -10,10 +20,12 @@ export type TileCode =
   | 'f' // flowers
   | 'y' // dry sage (east of the crest)
   | '=' // highway
+  | 'H' // rail line
   | 'u' // town pavement
   | 't' // city block (solid)
   | 'n' // snow
   | 'M' // rock / mountain (solid)
+  | 'P' // high peak, snow-capped (solid, taller than M)
   | 'L' // ledge (hop south only)
   | '~' // water
   | 'b' // bridge
@@ -37,6 +49,8 @@ export interface MapObject {
   panel?: PanelId;
   /** Set on gym doors — tells the gym panel which town to show. */
   gymId?: string;
+  /** Set on transit doors — tells the transit panel which station this is. */
+  stationId?: string;
   npc?: NpcLook;
 }
 
@@ -55,6 +69,8 @@ export interface PlayerState {
   frame: number;
   moving: boolean;
   hopping: boolean;
+  /** Standing on open water — the swim ability, capped at SWIM_RANGE tiles from shore. */
+  swimming: boolean;
   /** Vertical lift of a ledge hop, in px — the shadow cancels this out. */
   arc: number;
 }

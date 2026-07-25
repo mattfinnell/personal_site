@@ -1,11 +1,14 @@
 /**
  * The region's gyms are real PNW towns; their sub-gyms are the venues and
- * hills inside them. `door` is the tile the player steps on to enter — the map
- * builder stamps the building around it, so moving a town means moving one
- * coordinate here.
+ * hills inside them. Each town carries its real lat/lon, and `door` — the
+ * tile the player steps on to enter — is projected straight from that
+ * coordinate, so the distance between any two towns on the map is the real
+ * distance between them (see `world/anchor.ts`).
  *
  * Venue blurbs are placeholder vibe copy — edit freely.
  */
+
+import { localOf } from './world/anchor';
 
 export interface SubGym {
   name: string;
@@ -23,8 +26,16 @@ export interface Gym {
   intro: string;
   /** Rough "how often am I there" reading for the SNOW page, 0-100. */
   days?: number;
+  /** Real coordinate the door is projected from. */
+  lat: number;
+  lon: number;
   door: { x: number; y: number };
   subGyms: SubGym[];
+}
+
+/** Real coordinate in, authored door position out. */
+function at(lat: number, lon: number) {
+  return { lat, lon, door: localOf(lat, lon) };
 }
 
 const TBD: SubGym = {
@@ -42,7 +53,7 @@ export const GYMS: Gym[] = [
     type: 'ALPINE / LATE NIGHT',
     intro: 'North past the border, up the Sea to Sky. Ride all day, village all night.',
     days: 28,
-    door: { x: 24, y: 6 },
+    ...at(50.1163, -122.9574),
     subGyms: [
       { name: "GARFINKEL'S", kind: 'CLUB', note: 'Village institution. Big room, bigger night.' },
       { name: 'BUFFALO BILLS', kind: 'CLUB / DIVE', note: 'Across from the lifts. Never a quiet one.' },
@@ -59,7 +70,7 @@ export const GYMS: Gym[] = [
     type: 'SNOW',
     intro: 'The deepest snow in the lower 48. Steep, tight, and usually socked in.',
     days: 61,
-    door: { x: 27, y: 16 },
+    ...at(48.8572, -121.6819),
     subGyms: [{ name: 'CHAIR 9', kind: 'APRES / PIZZA', note: 'Down valley in Glacier. Boots off, pizza on.' }],
   },
   {
@@ -69,7 +80,7 @@ export const GYMS: Gym[] = [
     badge: 'NORTH SOUND BADGE',
     type: 'LIVE MUSIC',
     intro: 'Last real town before the border. College energy and live bands.',
-    door: { x: 11, y: 19 },
+    ...at(48.7519, -122.4787),
     subGyms: [{ name: 'WILD BUFFALO', kind: 'LIVE VENUE', note: 'Bands downtown, floor packed and sticky.' }],
   },
   {
@@ -80,7 +91,7 @@ export const GYMS: Gym[] = [
     type: 'SNOW / HOME HILL',
     intro: 'The home hill. Trees, park, and night laps under the lights.',
     days: 92,
-    door: { x: 31, y: 25 },
+    ...at(47.7448, -121.0890),
     subGyms: [
       { name: 'FOGGY GOGGLE', kind: 'APRES / BASE', note: 'Base area. Wet gloves on the rail, first beer.' },
       { name: 'WHISTLING POST', kind: 'APRES / DIVE', note: 'Last stop before the drive back down.' },
@@ -93,7 +104,7 @@ export const GYMS: Gym[] = [
     badge: 'SOUND BADGE',
     type: 'TECHNO / URBAN',
     intro: 'Home base. Build by day, play records by night, water on three sides.',
-    door: { x: 16, y: 32 },
+    ...at(47.6062, -122.3321),
     subGyms: [
       { name: 'MONKEY LOFT', kind: 'ROOFTOP / HOUSE', note: 'Sunset on the roof, deep house until dark.' },
       { name: 'KREMWERK', kind: 'UNDERGROUND', note: 'Down the stairs. Low ceiling, proper techno.' },
@@ -109,7 +120,7 @@ export const GYMS: Gym[] = [
     badge: 'EASTSIDE BADGE',
     type: 'COCKTAIL',
     intro: 'Across the bridge. Glass towers, and a couple of rooms worth the drive.',
-    door: { x: 23, y: 33 },
+    ...at(47.6101, -122.2015),
     subGyms: [
       { name: 'CIVILITY & UNREST', kind: 'COCKTAIL', note: 'Proper drinks, quiet enough to actually talk.' },
       { name: 'FORUM', kind: 'BAR / LATE', note: 'Eastside late night when the city is too far.' },
@@ -123,7 +134,7 @@ export const GYMS: Gym[] = [
     type: 'SNOW',
     intro: 'Forty-five minutes from the door. Midweek night laps when it dumps.',
     days: 74,
-    door: { x: 30, y: 33 },
+    ...at(47.4232, -121.4128),
     subGyms: [TBD],
   },
   {
@@ -134,7 +145,7 @@ export const GYMS: Gym[] = [
     type: 'SNOW / BIG TERRAIN',
     intro: 'Rainier out the window. Big terrain days when the ridge opens.',
     days: 55,
-    door: { x: 31, y: 44 },
+    ...at(46.9367, -121.5049),
     subGyms: [TBD],
   },
   {
@@ -144,7 +155,7 @@ export const GYMS: Gym[] = [
     badge: 'AMPHITHEATRE BADGE',
     type: 'FESTIVAL / DESERT',
     intro: 'Out past the crest in the sage. The best room in the country has no roof.',
-    door: { x: 40, y: 49 },
+    ...at(47.0006, -119.9931),
     subGyms: [
       {
         name: 'THE AMPHITHEATRE',
@@ -165,7 +176,7 @@ export const GYMS: Gym[] = [
     badge: 'WIND BADGE',
     type: 'WIND / RIVER',
     intro: 'The Gorge. Wind on the water, volcano at your back.',
-    door: { x: 30, y: 57 },
+    ...at(45.7054, -121.5215),
     subGyms: [TBD],
   },
   {
@@ -176,7 +187,7 @@ export const GYMS: Gym[] = [
     type: 'SNOW / SPRING PARK',
     intro: 'Base of Hood. Spring park, summer laps, and a basement bar.',
     days: 34,
-    door: { x: 25, y: 64 },
+    ...at(45.3007, -121.7548),
     subGyms: [{ name: 'RAT SKELLAR', kind: 'DIVE / BASEMENT', note: 'Down the stairs in Govy. Apres done right.' }],
   },
 ];

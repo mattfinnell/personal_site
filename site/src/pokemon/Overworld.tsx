@@ -2,6 +2,7 @@ import { TILE, VIEW_H, VIEW_W } from './constants';
 import { OBJECTS, tileAt } from './map';
 import { Character, CHAR_H, CHAR_W } from './characters';
 import { TileLayer } from './TileLayer';
+import { Vehicles } from './Vehicles';
 import type { PlayerState } from './types';
 import styles from './Overworld.module.scss';
 
@@ -37,6 +38,8 @@ export function Overworld({ player, banner, version }: OverworldProps) {
       <div className={styles.camera} style={{ transform: `translate3d(${-camX}px, ${-camY}px, 0)` }}>
         <TileLayer originX={originX} originY={originY} cols={COLS} rows={ROWS} version={version} />
 
+        <Vehicles originX={originX} originY={originY} cols={COLS} rows={ROWS} />
+
         {OBJECTS.filter(
           (obj) =>
             obj.npc &&
@@ -65,8 +68,15 @@ export function Overworld({ player, banner, version }: OverworldProps) {
           {player.hopping && (
             <span className={styles.shadow} style={{ transform: `translateY(${-player.arc}px)` }} />
           )}
-          <Character id="hero" dir={player.dir} frame={player.frame} shadow={!player.hopping} />
+          <Character
+            id="hero"
+            dir={player.dir}
+            frame={player.frame}
+            shadow={!player.hopping && !player.swimming}
+            className={player.swimming ? styles.wading : undefined}
+          />
           {inTallGrass && <span className={styles.grassTuft} />}
+          {player.swimming && <span className={styles.ripple} />}
         </div>
       </div>
 

@@ -148,6 +148,9 @@ export function tileAt(x: number, y: number, land: LandSampler): TileCode {
   // Snowline drops as you go north — sea level is already frozen past ~72.
   const snowline = 0.74 - Math.max(0, absLat - 35) * 0.008;
   if (height > snowline) return 'n';
+  // A summit band between the rock line and the permanent snow — tall
+  // enough that its silhouette bleeds above the ridgeline around it.
+  if (height > snowline - 0.06) return 'P';
   if (height > 0.6) return 'M';
 
   const code = biome(absLat, wet, detail);

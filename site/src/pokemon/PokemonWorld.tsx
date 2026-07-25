@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DialogBox } from './DialogBox';
 import { ENCOUNTER_CHANCE, VIEW_H, VIEW_W } from './constants';
 import { objectAt, PLAYER_START, regionAt, tileAt } from './map';
-import { useWorld } from './world/useWorld';
+import { chunkOf, prefetch } from './world/chunkStore';
+import { RING, useWorld } from './world/useWorld';
 import { Overworld } from './Overworld';
 import { Character } from './characters';
 import { renderPanel, type PanelState } from './panels/panelRegistry';
@@ -31,6 +32,14 @@ const SNOW_ENCOUNTERS: Array<{ name: string; move: string }> = [
   { name: 'BOOTPACK', move: 'ONE MORE LAP' },
 ];
 
+/** Out past the shore, swimming — five tiles of open water and back. */
+const WATER_ENCOUNTERS: Array<{ name: string; move: string }> = [
+  { name: 'MERGE CONFLICT', move: 'REBASE' },
+  { name: 'RIP CURRENT', move: 'DEPLOY FREEZE' },
+  { name: 'FERRY WAKE', move: 'TREAD WATER' },
+  { name: 'DEADLOCK', move: 'RETRY WITH BACKOFF' },
+];
+
 const BOOT_BANNER = 'SEATTLE';
 
 export function PokemonWorld() {
@@ -45,9 +54,14 @@ export function PokemonWorld() {
   const [battle, setBattle] = useState(false);
   const [steps, setSteps] = useState(0);
   const [scale, setScale] = useState(3);
+  /** Set while a boarded trip is in flight — the destination's chunks stream in behind the wipe. */
+  const [traveling, setTraveling] = useState<string | null>(null);
 
   const modeRef = useRef(mode);
   modeRef.current = mode;
+
+  const travelingRef = useRef(traveling);
+  travelingRef.current = traveling;
 
   const regionRef = useRef(regionAt(PLAYER_START.x, PLAYER_START.y));
 
@@ -88,12 +102,13 @@ export function PokemonWorld() {
 
       const obj = objectAt(x, y);
       if (obj?.trigger === 'enter' && obj.panel) {
-        openPanel({ id: obj.panel, gymId: obj.gymId }, 'world');
+        openPanel({ id: obj.panel, gymId: obj.gymId, stationId: obj.stationId }, 'world');
         return;
       }
 
       const tile = tileAt(x, y);
-      const table = tile === ',' ? GRASS_ENCOUNTERS : tile === 'n' ? SNOW_ENCOUNTERS : undefined;
+      const table =
+        tile === ',' ? GRASS_ENCOUNTERS : tile === 'n' ? SNOW_ENCOUNTERS : tile === '~' ? WATER_ENCOUNTERS : undefined;
       if (table && Math.random() < ENCOUNTER_CHANCE) {
         const wild = table[Math.floor(Math.random() * table.length)];
         setMode('encounter');
@@ -111,7 +126,7 @@ export function PokemonWorld() {
   );
 
   const player = usePlayer({
-    canWalk: () => modeRef.current === 'world',
+    canWalk: () => modeRef.current === 'world' && !travelingRef.current,
     heldDir: () => inputRef.current?.heldDir(),
     onLand,
   });
@@ -123,11 +138,39 @@ export function PokemonWorld() {
     const front = player.facingTile();
     const obj = objectAt(front.x, front.y);
     if (obj?.pages) speak(obj.pages);
-    else if (obj?.panel) openPanel({ id: obj.panel, gymId: obj.gymId }, 'world');
+    else if (obj?.panel) openPanel({ id: obj.panel, gymId: obj.gymId, stationId: obj.stationId }, 'world');
   }, [player, speak, openPanel]);
+
+  /**
+   * Boards whatever was picked in the transit panel. A flight or a long
+   * ferry ride can land somewhere the client has never streamed a single
+   * chunk for, so the destination's chunks are kicked off loading the
+   * instant the trip is chosen — under a brief wipe, same idea as walking
+   * up to a chunk seam, just given a head start instead of a stall.
+   */
+  const onTravel = useCallback(
+    (dest: { x: number; y: number }, label: string) => {
+      const { cx, cy } = chunkOf(dest.x, dest.y);
+      prefetch(cx, cy, RING);
+
+      setPanel(null);
+      panelRef.current = null;
+      setMode('world');
+      setTraveling(label);
+
+      window.setTimeout(() => {
+        player.teleportTo(dest.x, dest.y, 'up');
+        regionRef.current = regionAt(dest.x, dest.y);
+        setBanner(label);
+        setTraveling(null);
+      }, 550);
+    },
+    [player],
+  );
 
   const handleButton = useCallback(
     (button: Button) => {
+      if (travelingRef.current) return;
       setPress((prev) => ({ button, seq: prev.seq + 1 }));
 
       const current = modeRef.current;
@@ -201,6 +244,12 @@ export function PokemonWorld() {
 
           {mode === 'encounter' && <div className={styles.flash} />}
 
+          {traveling && (
+            <div className={styles.travelWipe}>
+              <span>{traveling}</span>
+            </div>
+          )}
+
           {/* The battle backdrop stays up for the whole encounter exchange. */}
           {battle && mode === 'dialog' && (
             <div className={styles.battle}>
@@ -224,7 +273,7 @@ export function PokemonWorld() {
           {mode === 'menu' && (
             <StartMenu
               press={press}
-              onOpen={(id) => openPanel({ id }, 'menu')}
+              onOpen={(id, stationId) => openPanel({ id, stationId }, 'menu')}
               onClose={() => setMode('world')}
             />
           )}
@@ -238,6 +287,7 @@ export function PokemonWorld() {
               visited,
               player: { x: player.state.x, y: player.state.y },
               onClose: closePanel,
+              onTravel,
             })}
 
           {mode === 'title' && <TitleScreen press={press} onStart={start} />}

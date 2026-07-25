@@ -1,9 +1,11 @@
 // Shared palette + frame mixins for the Emerald-style UI.
-// Everything in here is authored in *logical* GBA pixels (240x160 screen);
-// the root scales the whole screen up with a transform.
+// Everything in here is authored in *logical* screen pixels (384x256, a 1.6x
+// zoom-out from the original 240x160 GBA canvas so more of the world — and
+// smaller tiles — read on screen); the root scales the whole screen up with a
+// transform.
 
-$screen-w: 240px;
-$screen-h: 160px;
+$screen-w: 384px;
+$screen-h: 256px;
 
 $ink: #383838;
 $ink-soft: #6b6b6b;

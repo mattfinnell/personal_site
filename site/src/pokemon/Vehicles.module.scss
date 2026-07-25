@@ -1,0 +1,54 @@
+// Small flat glyphs, not full sprites — they read at a glance from a
+// distance and don't compete with the character art up close.
+
+.vehicle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  z-index: 6;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.car {
+  width: 8px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: linear-gradient(180deg, #e8604a 0%, #b03c2c 100%);
+  box-shadow: 0 1px 2px rgba(20, 20, 20, 0.35);
+}
+
+.ferry {
+  width: 12px;
+  height: 6px;
+  border-radius: 2px 2px 0.5px 0.5px;
+  background: linear-gradient(180deg, #eeeeea 0%, #c2c2bc 60%, #8a5730 60%, #6f4526 100%);
+  box-shadow: 0 1px 3px rgba(20, 30, 45, 0.35);
+}
+
+.plane {
+  width: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f8f8f8 0%, #cfd8e2 100%);
+  box-shadow: 0 1px 2px rgba(20, 30, 45, 0.3);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: -2px;
+    width: 4px;
+    height: 8px;
+    background: #cfd8e2;
+    border-radius: 1px;
+  }
+}
+
+.train {
+  width: 10px;
+  height: 4px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #3184d8 0%, #1f57a2 100%);
+  box-shadow: 0 1px 2px rgba(20, 20, 20, 0.35);
+}

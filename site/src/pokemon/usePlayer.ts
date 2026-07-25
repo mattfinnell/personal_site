@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { HOP_MS, STEP_MS, TILE, TURN_MS } from './constants';
-import { canHopLedge, isWalkable, PLAYER_START } from './map';
+import { HOP_MS, STEP_MS, SWIM_RANGE, TILE, TURN_MS } from './constants';
+import { canHopLedge, isWalkable, isWater, PLAYER_START } from './map';
 import type { Dir, PlayerState } from './types';
 
 const DELTA: Record<Dir, { x: number; y: number }> = {
@@ -42,6 +42,7 @@ export function usePlayer({ canWalk, heldDir, onLand }: UsePlayerOptions) {
     frame: 0,
     moving: false,
     hopping: false,
+    swimming: false,
     arc: 0,
   });
 
@@ -54,6 +55,8 @@ export function usePlayer({ canWalk, heldDir, onLand }: UsePlayerOptions) {
   const motion = useRef<Motion | null>(null);
   const turnTimer = useRef(0);
   const stepParity = useRef(0);
+  /** Consecutive water tiles currently stood on, 0 on dry land — the swim leash. */
+  const swimStreak = useRef(0);
   const optsRef = useRef({ canWalk, heldDir, onLand });
   optsRef.current = { canWalk, heldDir, onLand };
 
@@ -77,7 +80,13 @@ export function usePlayer({ canWalk, heldDir, onLand }: UsePlayerOptions) {
         };
         return;
       }
-      if (!isWalkable(next.x, next.y)) return;
+      if (isWater(next.x, next.y)) {
+        // The swim leash: once you are SWIM_RANGE tiles out, only a move
+        // back toward dry land (a non-water tile) is allowed.
+        if (swimStreak.current >= SWIM_RANGE) return;
+      } else if (!isWalkable(next.x, next.y)) {
+        return;
+      }
       motion.current = {
         fromX: x,
         fromY: y,
@@ -104,6 +113,7 @@ export function usePlayer({ canWalk, heldDir, onLand }: UsePlayerOptions) {
           pos.current.y = m.toY;
           motion.current = null;
           stepParity.current = 1 - stepParity.current;
+          swimStreak.current = isWater(m.toX, m.toY) ? swimStreak.current + 1 : 0;
           optsRef.current.onLand(m.toX, m.toY);
         }
       } else if (active) {
@@ -135,6 +145,7 @@ export function usePlayer({ canWalk, heldDir, onLand }: UsePlayerOptions) {
         frame: live ? (p < 0.5 ? 1 + stepParity.current : 0) : 0,
         moving: Boolean(live),
         hopping: Boolean(live?.hop),
+        swimming: swimStreak.current > 0,
         arc,
       };
 
@@ -147,7 +158,8 @@ export function usePlayer({ canWalk, heldDir, onLand }: UsePlayerOptions) {
         prev.offsetX !== next.offsetX ||
         prev.offsetY !== next.offsetY ||
         prev.frame !== next.frame ||
-        prev.moving !== next.moving
+        prev.moving !== next.moving ||
+        prev.swimming !== next.swimming
       ) {
         rendered.current = next;
         setState(next);
@@ -163,5 +175,28 @@ export function usePlayer({ canWalk, heldDir, onLand }: UsePlayerOptions) {
 
   const currentTile = () => ({ x: pos.current.x, y: pos.current.y });
 
-  return { state, facingTile, currentTile };
+  /** Drops the player at a tile outright — boarding a ferry, flying, riding a gondola. */
+  const teleportTo = (x: number, y: number, dir?: Dir) => {
+    pos.current.x = x;
+    pos.current.y = y;
+    if (dir) pos.current.dir = dir;
+    motion.current = null;
+    swimStreak.current = isWater(x, y) ? 1 : 0;
+    const next: PlayerState = {
+      x,
+      y,
+      dir: pos.current.dir,
+      offsetX: 0,
+      offsetY: 0,
+      frame: 0,
+      moving: false,
+      hopping: false,
+      swimming: swimStreak.current > 0,
+      arc: 0,
+    };
+    rendered.current = next;
+    setState(next);
+  };
+
+  return { state, facingTile, currentTile, teleportTo };
 }

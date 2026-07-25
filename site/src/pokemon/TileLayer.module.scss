@@ -52,6 +52,14 @@
     linear-gradient(165deg, #ecd6a2 0%, #ddc48c 60%, #cdb279 100%);
 }
 
+.rail {
+  background:
+    linear-gradient(90deg, rgba(60, 50, 40, 0.4) 0 1.5px, transparent 1.5px 6.5px, rgba(60, 50, 40, 0.4) 6.5px 8px, transparent 8px 13px, rgba(60, 50, 40, 0.4) 13px 14.5px, transparent 14.5px 16px),
+    linear-gradient(180deg, #b8a888 0 5px, transparent 5px 11px, #b8a888 11px 16px),
+    linear-gradient(165deg, #ded4bc 0%, #cabd9e 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(90, 80, 60, 0.25);
+}
+
 .pavement {
   background:
     linear-gradient(90deg, rgba(120, 112, 100, 0.16) 0 1px, transparent 1px),
@@ -129,6 +137,37 @@
     radial-gradient(ellipse 8px 5px at 5px 4px, rgba(255, 255, 255, 0.3), transparent 70%),
     linear-gradient(165deg, #c3bcae 0%, #a49c8d 45%, #837b6c 100%);
   box-shadow: inset -2px -3px 4px rgba(50, 44, 36, 0.3);
+}
+
+/* A high summit: the silhouette bleeds up into the tile behind it, same
+   trick the tree canopy uses, so the peak actually reads taller than the
+   ground around it instead of just a different-coloured flat tile. */
+.peak {
+  background: linear-gradient(165deg, #c3bcae 0%, #a49c8d 45%, #837b6c 100%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: -10px;
+    width: 18px;
+    height: 22px;
+    clip-path: polygon(50% 0%, 86% 100%, 14% 100%);
+    background: linear-gradient(165deg, #d8d2c6 0%, #ada497 40%, #8a8172 100%);
+    box-shadow: inset -2px -4px 5px rgba(50, 44, 36, 0.35);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: -9px;
+    width: 8px;
+    height: 8px;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #e4ecf6 100%);
+    z-index: 1;
+  }
 }
 
 /* --- props -------------------------------------------------------------- */

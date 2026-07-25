@@ -15,23 +15,25 @@
 
 import { objectAt as eventObjectAt } from './world/eventObjects';
 import { worldTileAt } from './world/chunkStore';
-import { REGION_OBJECTS, REGION_START, inRegion, regionTileAt } from './world/region';
+import { FLIGHT_OBJECTS, REGION_OBJECTS, REGION_START, STATION_POS, inRegion, regionTileAt } from './world/region';
 import { GYMS } from './gyms';
 import { toLocal } from './world/region';
 import type { Dir, MapObject, TileCode } from './types';
 
 export { WORLD_TILES, CHUNK, WORLD_CHUNKS } from './world/geo';
+export { STATION_POS };
 
-const WALKABLE = new Set<TileCode>(['.', ',', 'f', 'y', '=', 'u', 'n', 'b', 'D', 'q', 'd']);
+const WALKABLE = new Set<TileCode>(['.', ',', 'f', 'y', '=', 'H', 'u', 'n', 'b', 'D', 'q', 'd']);
 
 export const PLAYER_START = REGION_START;
 
-/** Authored objects, keyed by world tile. */
-const REGION_OBJECT_AT = new Map<string, MapObject>();
-for (const obj of REGION_OBJECTS) REGION_OBJECT_AT.set(`${obj.x},${obj.y}`, obj);
+/** Authored objects, keyed by world tile — the region's, plus every transit gate. */
+const AUTHORED_OBJECT_AT = new Map<string, MapObject>();
+for (const obj of REGION_OBJECTS) AUTHORED_OBJECT_AT.set(`${obj.x},${obj.y}`, obj);
+for (const obj of FLIGHT_OBJECTS) AUTHORED_OBJECT_AT.set(`${obj.x},${obj.y}`, obj);
 
 /** The authored objects that need a sprite drawn for them. */
-export const OBJECTS: MapObject[] = REGION_OBJECTS;
+export const OBJECTS: MapObject[] = [...REGION_OBJECTS, ...FLIGHT_OBJECTS];
 
 /**
  * Tile code at a world coordinate, or undefined when its chunk has not loaded.
@@ -46,7 +48,7 @@ export function tileAtOr(x: number, y: number, fallback: TileCode): TileCode {
 }
 
 export function objectAt(x: number, y: number): MapObject | undefined {
-  return REGION_OBJECT_AT.get(`${x},${y}`) ?? eventObjectAt(x, y);
+  return AUTHORED_OBJECT_AT.get(`${x},${y}`) ?? eventObjectAt(x, y);
 }
 
 export function isWalkable(x: number, y: number): boolean {
@@ -54,6 +56,11 @@ export function isWalkable(x: number, y: number): boolean {
   if (obj && obj.trigger === 'talk') return false;
   const tile = tileAt(x, y);
   return tile !== undefined && WALKABLE.has(tile);
+}
+
+/** Open water — dry land moves through `isWalkable`, this is the swim check. */
+export function isWater(x: number, y: number): boolean {
+  return tileAt(x, y) === '~';
 }
 
 /**

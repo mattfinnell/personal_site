@@ -26,7 +26,7 @@
   background: #000;
 }
 
-/* The whole GBA screen is authored at 240x160 and scaled up as one unit. */
+/* The whole screen is authored at 384x256 and scaled up as one unit. */
 .screen {
   position: absolute;
   top: 0;
@@ -68,6 +68,36 @@
   }
 }
 
+/* Covers the screen while the destination's chunks stream in behind it. */
+.travelWipe {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: #10161f;
+  animation: travelFade 0.55s ease-in-out forwards;
+
+  span {
+    color: #cfe0f4;
+    text-shadow: 1px 1px 0 #05080d;
+    @include gba.pixel-text(8px, 12px);
+  }
+}
+
+@keyframes travelFade {
+  0% {
+    opacity: 0;
+  }
+  35%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .battle {
   position: absolute;
   inset: 0;
@@ -78,10 +108,10 @@
   &::before {
     content: '';
     position: absolute;
-    left: 22px;
-    top: 74px;
-    width: 68px;
-    height: 14px;
+    left: 35px;
+    top: 118px;
+    width: 109px;
+    height: 22px;
     border-radius: 50%;
     background: #6b8a5a;
     box-shadow: inset 0 -2px 0 #4f6b42;
@@ -90,8 +120,8 @@
 
 .battleHero {
   position: absolute;
-  left: 40px;
-  top: 62px;
+  left: 64px;
+  top: 99px;
   transform: scale(2);
   transform-origin: bottom left;
 }
