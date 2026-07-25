@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { PixelSprite } from './PixelSprite';
-import { HERO } from './sprites';
+import { Character } from './characters';
 import { useButtonPress, type Press } from './useInput';
 import styles from './TitleScreen.module.scss';
 
@@ -33,7 +32,7 @@ export function TitleScreen({ press, onStart }: TitleScreenProps) {
       </h1>
 
       <div className={styles.hero}>
-        <PixelSprite rows={HERO.side[frame % 3]} />
+        <Character id="hero" dir="right" frame={frame % 3} />
       </div>
 
       <button type="button" className={styles.press} onClick={onStart}>

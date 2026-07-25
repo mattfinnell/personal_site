@@ -1,7 +1,6 @@
 import { FESTIVALS } from '../festivals';
 import { GYMS } from '../gyms';
-import { PixelSprite } from '../PixelSprite';
-import { HERO } from '../sprites';
+import { Character } from '../characters';
 import { useButtonPress, type Press } from '../useInput';
 import { PanelFrame } from './PanelFrame';
 import styles from './Panels.module.scss';
@@ -34,7 +33,7 @@ export function TrainerPanel({ press, onClose, steps, visited }: PanelProps) {
       <div className={styles.card}>
         <div className={styles.cardTop}>
           <span>IDNo. 01235</span>
-          <PixelSprite rows={HERO.down[0]} />
+          <Character id="hero" dir="down" />
         </div>
         <h2 className={styles.cardName}>MATT FINNELL</h2>
         <div className={styles.cardRows}>

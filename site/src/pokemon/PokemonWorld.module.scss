@@ -35,7 +35,6 @@
   height: gba.$screen-h;
   transform-origin: top left;
   overflow: hidden;
-  @include gba.crisp;
 }
 
 .flash {
@@ -95,7 +94,16 @@
   top: 62px;
   transform: scale(2);
   transform-origin: bottom left;
-  image-rendering: pixelated;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(16, 22, 31, 0.32) 0%, transparent 18%, transparent 78%, rgba(16, 22, 31, 0.34) 100%),
+    radial-gradient(ellipse 70% 60% at 50% 48%, transparent 55%, rgba(16, 22, 31, 0.26) 100%);
 }
 
 .legend {

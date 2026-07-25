@@ -315,3 +315,85 @@
   color: gba.$ink-soft;
   @include gba.pixel-text(5px, 8px);
 }
+
+/* --- region map --------------------------------------------------------- */
+
+.mapWrap {
+  display: flex;
+  gap: 5px;
+  height: 100%;
+  min-height: 0;
+}
+
+.mapSvg {
+  flex: none;
+  height: 100%;
+  width: auto;
+  border: 1px solid gba.$frame-outer;
+  border-radius: 2px;
+  background: #2a6dbc;
+}
+
+.mapYou {
+  animation: ping 0.9s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mapSide {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mapHere {
+  margin: 0;
+  padding: 3px 4px;
+  white-space: pre-line;
+  background: gba.$frame-outer;
+  color: #fff;
+  border-radius: 2px;
+  @include gba.pixel-text(5px, 8px);
+}
+
+.mapList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.mapTown {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 1.5px 3px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  cursor: pointer;
+  color: gba.$ink;
+  @include gba.pixel-text(5px, 8px);
+}
+
+.mapTownActive {
+  background: #fff8d8;
+  color: gba.$accent-dark;
+}

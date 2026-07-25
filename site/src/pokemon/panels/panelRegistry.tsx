@@ -5,6 +5,7 @@ import { FestivalPanel } from './FestivalPanel';
 import { GymListPanel } from './GymListPanel';
 import { GymPanel } from './GymPanel';
 import { LinksPanel } from './LinksPanel';
+import { MapPanel } from './MapPanel';
 import { MusicPanel } from './MusicPanel';
 import { SnowPanel } from './SnowPanel';
 import { TrainerPanel } from './TrainerPanel';
@@ -21,10 +22,12 @@ interface RenderArgs {
   press: Press;
   steps: number;
   visited: string[];
+  /** Current player tile, for the "you are here" marker on the map. */
+  player: { x: number; y: number };
   onClose: () => void;
 }
 
-export function renderPanel({ panel, press, steps, visited, onClose }: RenderArgs) {
+export function renderPanel({ panel, press, steps, visited, player, onClose }: RenderArgs) {
   switch (panel.id) {
     case 'gym': {
       const gym = panel.gymId ? GYM_BY_ID.get(panel.gymId) : undefined;
@@ -32,6 +35,8 @@ export function renderPanel({ panel, press, steps, visited, onClose }: RenderArg
     }
     case 'festivals':
       return <FestivalPanel press={press} onClose={onClose} />;
+    case 'map':
+      return <MapPanel press={press} visited={visited} player={player} onClose={onClose} />;
     case 'gymList':
       return <GymListPanel press={press} visited={visited} onClose={onClose} />;
     case 'work':

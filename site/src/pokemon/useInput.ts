@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Dir } from './types';
 
-export type Button = Dir | 'a' | 'b' | 'start';
+export type Button = Dir | 'a' | 'b' | 'start' | 'map';
 
 const KEY_MAP: Record<string, Button> = {
   ArrowUp: 'up',
@@ -18,7 +18,7 @@ const KEY_MAP: Record<string, Button> = {
   x: 'b',
   Backspace: 'b',
   Escape: 'start',
-  m: 'start',
+  m: 'map',
 };
 
 function resolve(e: KeyboardEvent): Button | undefined {

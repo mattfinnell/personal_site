@@ -12,7 +12,6 @@
   overflow: hidden;
   text-align: center;
   background: linear-gradient(180deg, #1b3a5c 0%, #2f6f9c 55%, #4aa8b8 100%);
-  @include gba.crisp;
 }
 
 .sky {
@@ -70,10 +69,15 @@
 
 .hero {
   position: relative;
-  margin-top: 12px;
+  margin-top: 10px;
   display: grid;
   place-items: center;
-  animation: stroll 3s steps(1) infinite alternate;
+  animation: stroll 3.4s ease-in-out infinite alternate;
+
+  svg {
+    width: 40px;
+    height: 50px;
+  }
 }
 
 @keyframes stroll {

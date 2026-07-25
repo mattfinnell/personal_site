@@ -16,16 +16,15 @@
 
 .actor {
   position: absolute;
-  width: 14px;
-  height: 15px;
-  @include gba.crisp;
+  width: 16px;
+  height: 20px;
 }
 
 /* Sits under the sprite while it is airborne over a ledge. */
 .shadow {
   position: absolute;
-  left: 2px;
-  bottom: -3px;
+  left: 3px;
+  bottom: 1px;
   width: 10px;
   height: 3px;
   border-radius: 50%;
@@ -35,14 +34,14 @@
 /* Emerald draws the grass back over your feet once you settle into it. */
 .grassTuft {
   position: absolute;
-  left: -1px;
-  bottom: -2px;
+  left: 0;
+  bottom: 1px;
   width: 16px;
   height: 6px;
   background:
-    radial-gradient(circle at 4px 6px, #2f6f3c 0 4px, transparent 4px),
-    radial-gradient(circle at 12px 6px, #2f6f3c 0 4px, transparent 4px),
-    radial-gradient(circle at 8px 7px, #3f8a4a 0 4px, transparent 4px);
+    radial-gradient(circle at 4px 6px, #4f9944 0 4.2px, transparent 4.8px),
+    radial-gradient(circle at 12px 6px, #4f9944 0 4.2px, transparent 4.8px),
+    radial-gradient(circle at 8px 4.5px, #5cab4c 0 4.2px, transparent 4.8px);
 }
 
 .banner {

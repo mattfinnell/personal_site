@@ -45,9 +45,14 @@ export function TouchControls({ onPress, onRelease }: TouchControlsProps) {
         </button>
       </div>
 
-      <button type="button" className={styles.start} aria-label="Start" {...tap('start')}>
-        START
-      </button>
+      <div className={styles.sysRow}>
+        <button type="button" className={styles.sysBtn} aria-label="Start" {...tap('start')}>
+          START
+        </button>
+        <button type="button" className={styles.sysBtn} aria-label="Map" {...tap('map')}>
+          MAP
+        </button>
+      </div>
     </div>
   );
 }

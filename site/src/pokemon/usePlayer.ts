@@ -42,6 +42,7 @@ export function usePlayer({ canWalk, heldDir, onLand }: UsePlayerOptions) {
     frame: 0,
     moving: false,
     hopping: false,
+    arc: 0,
   });
 
   const rendered = useRef<PlayerState>(state);
@@ -134,6 +135,7 @@ export function usePlayer({ canWalk, heldDir, onLand }: UsePlayerOptions) {
         frame: live ? (p < 0.5 ? 1 + stepParity.current : 0) : 0,
         moving: Boolean(live),
         hopping: Boolean(live?.hop),
+        arc,
       };
 
       // Idle frames are identical — skip the render rather than churn 60fps.

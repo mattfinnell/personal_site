@@ -81,10 +81,15 @@
   background: #2f5aa8;
 }
 
-.start {
+.sysRow {
   grid-column: 2;
   justify-self: center;
-  padding: 7px 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.sysBtn {
+  padding: 7px 10px;
   border-radius: 10px;
   font-size: 8px;
 }

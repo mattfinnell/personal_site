@@ -11,6 +11,7 @@ interface MenuEntry {
 
 const ENTRIES: MenuEntry[] = [
   { id: 'trainer', label: 'TRAINER', blurb: 'Card, badges & stats' },
+  { id: 'map', label: 'MAP', blurb: 'The whole region (M)' },
   { id: 'gymList', label: 'GYMS', blurb: 'Every town & venue' },
   { id: 'festivals', label: 'CIRCUIT', blurb: 'The big festivals' },
   { id: 'work', label: 'WORK', blurb: 'What MATT builds' },

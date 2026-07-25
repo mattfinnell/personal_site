@@ -4,8 +4,7 @@ import { ENCOUNTER_CHANCE, VIEW_H, VIEW_W } from './constants';
 import { regionAt } from './gyms';
 import { objectAt, PLAYER_START, tileAt } from './map';
 import { Overworld } from './Overworld';
-import { PixelSprite } from './PixelSprite';
-import { HERO } from './sprites';
+import { Character } from './characters';
 import { renderPanel, type PanelState } from './panels/panelRegistry';
 import { StartMenu } from './StartMenu';
 import { TitleScreen } from './TitleScreen';
@@ -52,12 +51,18 @@ export function PokemonWorld() {
 
   const regionRef = useRef(regionAt(PLAYER_START.x, PLAYER_START.y));
 
+  // Read inside the input handler, which is not re-created per state change.
+  const panelRef = useRef<PanelState | null>(null);
+  const panelOriginRef = useRef<Mode>('world');
+
   // Filled in once useInput runs below; the walk loop only reads it per frame.
   const inputRef = useRef<ReturnType<typeof useInput> | null>(null);
 
   const openPanel = useCallback((next: PanelState, origin: Mode) => {
     setPanel(next);
+    panelRef.current = next;
     setPanelOrigin(origin);
+    panelOriginRef.current = origin;
     setMode('panel');
     // Walking through a gym door is what earns its badge.
     if (next.id === 'gym' && next.gymId) {
@@ -123,6 +128,19 @@ export function PokemonWorld() {
       setPress((prev) => ({ button, seq: prev.seq + 1 }));
 
       const current = modeRef.current;
+
+      // M is a global toggle: open the region map, or close it again.
+      if (button === 'map') {
+        if (current === 'panel' && panelRef.current?.id === 'map') {
+          setPanel(null);
+          panelRef.current = null;
+          setMode(panelOriginRef.current === 'menu' ? 'menu' : 'world');
+        } else if (current === 'world' || current === 'menu') {
+          openPanel({ id: 'map' }, current);
+        }
+        return;
+      }
+
       if (current === 'world') {
         if (button === 'a') interact();
         else if (button === 'start') setMode('menu');
@@ -130,7 +148,7 @@ export function PokemonWorld() {
         setAdvance((a) => a + 1);
       }
     },
-    [interact],
+    [interact, openPanel],
   );
 
   const input = useInput(handleButton);
@@ -161,6 +179,7 @@ export function PokemonWorld() {
 
   const closePanel = () => {
     setPanel(null);
+    panelRef.current = null;
     setMode(panelOrigin === 'menu' ? 'menu' : 'world');
   };
 
@@ -170,13 +189,16 @@ export function PokemonWorld() {
         <div className={styles.screen} style={{ transform: `scale(${scale})` }}>
           <Overworld player={player.state} banner={mode === 'world' ? banner : undefined} />
 
+          {/* Diorama framing — darkens the edges the way the tilt-shift does. */}
+          <div className={styles.vignette} />
+
           {mode === 'encounter' && <div className={styles.flash} />}
 
           {/* The battle backdrop stays up for the whole encounter exchange. */}
           {battle && mode === 'dialog' && (
             <div className={styles.battle}>
               <div className={styles.battleHero}>
-                <PixelSprite rows={HERO.up[0]} />
+                <Character id="hero" dir="up" />
               </div>
             </div>
           )}
@@ -202,14 +224,21 @@ export function PokemonWorld() {
 
           {mode === 'panel' &&
             panel &&
-            renderPanel({ panel, press, steps, visited, onClose: closePanel })}
+            renderPanel({
+              panel,
+              press,
+              steps,
+              visited,
+              player: { x: player.state.x, y: player.state.y },
+              onClose: closePanel,
+            })}
 
           {mode === 'title' && <TitleScreen press={press} onStart={start} />}
         </div>
       </div>
 
       <p className={styles.legend}>
-        ARROWS / WASD move &middot; Z / ENTER = A &middot; X = B &middot; ESC = START menu
+        ARROWS / WASD move &middot; Z / ENTER = A &middot; X = B &middot; ESC = MENU &middot; M = MAP
       </p>
 
       <TouchControls onPress={input.press} onRelease={input.release} />

@@ -49,8 +49,3 @@ $sea: #3d7fd6;
   left: 2px;
   color: $accent;
 }
-
-@mixin crisp {
-  image-rendering: pixelated;
-  shape-rendering: crispEdges;
-}

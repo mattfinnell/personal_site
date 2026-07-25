@@ -44,9 +44,9 @@ pokemon/
   map.ts             tile grid + interactive objects, generated from gyms.ts
   usePlayer.ts       rAF walk loop — tile stepping, tap-to-turn, one-way ledge hops
   useInput.ts        keyboard + touch, held directions vs. discrete presses
-  TileLayer.tsx      the map, drawn once from CSS gradient tiles
-  sprites.ts         character pixel art as text grids, rendered to SVG rects
-  panels/            gym pages plus WORK, SNOW, MUSIC, LINKS, TRAINER CARD
+  TileLayer.tsx      the map, drawn once from smooth CSS-gradient tiles
+  characters.tsx     vector "toy figurine" sprites (Link's Awakening remake look)
+  panels/            region map, gym pages, WORK, SNOW, MUSIC, LINKS, TRAINER CARD
 ```
 
 **Gyms.** Each town is a gym and each venue inside it is a sub-gym. Walking
@@ -61,6 +61,17 @@ shown under MENU → CIRCUIT or by walking into SEA-TAC in south downtown. THE
 GORGE is the one with an actual map location — take I-90 east over the crest
 into the sage and follow it south to the Columbia.
 
-Controls: arrows/WASD move, `Z`/`Enter`/`Space` = A, `X` = B, `Esc`/`M` = START.
+**Art direction.** Characters and tiles both aim at the Link's Awakening remake's
+toy-diorama look: soft vertical shading, rounded props with contact shadows, and
+a vignette standing in for the tilt-shift. Nothing is nearest-neighbour scaled —
+the world is smooth, and only the UI boxes and their pixel font stay crisp.
+
+**Region map.** `M` opens a full-screen map of the region at any time (also
+MENU → MAP, or the MAP button on touch). It draws the tile grid as flat colour —
+run-length merged per row, so ~950 rects instead of 3080 — marks every town
+(filled once its badge is earned) and pulses a marker on your current tile.
+
+Controls: arrows/WASD move, `Z`/`Enter`/`Space` = A, `X` = B, `Esc` = START menu,
+`M` = region map.
 Touch players get an on-screen D-pad. Work, links and photo content still comes
 from `src/data/`, shared with the scrolling site.
