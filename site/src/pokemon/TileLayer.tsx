@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { TILE } from './constants';
-import { MAP, MAP_H, MAP_W } from './map';
+import { tileAt } from './map';
 import type { TileCode } from './types';
 import styles from './TileLayer.module.scss';
 
@@ -28,25 +28,41 @@ const TILE_CLASS: Record<TileCode, string> = {
   y: styles.sage,
 };
 
-/** The map never changes, so this renders once and the camera moves it. */
-export const TileLayer = memo(function TileLayer() {
+interface TileLayerProps {
+  /** Top-left world tile of the window to draw. */
+  originX: number;
+  originY: number;
+  cols: number;
+  rows: number;
+  /** Bumped when a chunk lands, so the window redraws with real tiles. */
+  version: number;
+}
+
+/**
+ * Draws only the tiles under the camera. The world is 4096 tiles across, so
+ * the old "render the whole map once" trick is long gone — this is ~200 nodes
+ * that get rebuilt as the window slides.
+ *
+ * Tiles are positioned in world space, so the camera transform still just
+ * translates the parent.
+ */
+export const TileLayer = memo(function TileLayer({ originX, originY, cols, rows }: TileLayerProps) {
   const tiles = [];
-  for (let y = 0; y < MAP_H; y += 1) {
-    for (let x = 0; x < MAP_W; x += 1) {
-      const code = MAP[y][x];
+
+  for (let row = 0; row < rows; row += 1) {
+    const y = originY + row;
+    for (let col = 0; col < cols; col += 1) {
+      const x = originX + col;
+      const code = tileAt(x, y);
       tiles.push(
         <div
           key={`${x}-${y}`}
-          className={`${styles.tile} ${TILE_CLASS[code]}`}
+          className={code ? `${styles.tile} ${TILE_CLASS[code]}` : `${styles.tile} ${styles.unloaded}`}
           style={{ left: x * TILE, top: y * TILE }}
         />,
       );
     }
   }
 
-  return (
-    <div className={styles.layer} style={{ width: MAP_W * TILE, height: MAP_H * TILE }}>
-      {tiles}
-    </div>
-  );
+  return <div className={styles.layer}>{tiles}</div>;
 });

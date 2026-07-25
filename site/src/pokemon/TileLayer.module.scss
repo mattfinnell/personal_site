@@ -286,3 +286,12 @@
       repeating-linear-gradient(180deg, rgba(150, 210, 235, 0.32) 0 2px, transparent 2px 5px);
   }
 }
+
+/* --- streaming ---------------------------------------------------------- */
+
+// A tile whose chunk has not arrived yet. Reads as fog rather than a hole, and
+// the player is held at its edge until the fetch lands.
+.unloaded {
+  background: linear-gradient(165deg, #2c3240 0%, #232833 100%);
+  opacity: 0.85;
+}

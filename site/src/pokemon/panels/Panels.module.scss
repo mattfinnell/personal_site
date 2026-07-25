@@ -325,13 +325,30 @@
   min-height: 0;
 }
 
-.mapSvg {
+.mapCanvasWrap {
+  position: relative;
   flex: none;
   height: 100%;
-  width: auto;
+  aspect-ratio: 1;
   border: 1px solid gba.$frame-outer;
   border-radius: 2px;
   background: #2a6dbc;
+  overflow: hidden;
+}
+
+.mapCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.mapMarkers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .mapYou {

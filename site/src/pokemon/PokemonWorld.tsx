@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DialogBox } from './DialogBox';
 import { ENCOUNTER_CHANCE, VIEW_H, VIEW_W } from './constants';
-import { regionAt } from './gyms';
-import { objectAt, PLAYER_START, tileAt } from './map';
+import { objectAt, PLAYER_START, regionAt, tileAt } from './map';
+import { useWorld } from './world/useWorld';
 import { Overworld } from './Overworld';
 import { Character } from './characters';
 import { renderPanel, type PanelState } from './panels/panelRegistry';
@@ -116,6 +116,9 @@ export function PokemonWorld() {
     onLand,
   });
 
+  // Streams the chunks around the player and keeps the events DB warm.
+  const world = useWorld({ x: player.state.x, y: player.state.y });
+
   const interact = useCallback(() => {
     const front = player.facingTile();
     const obj = objectAt(front.x, front.y);
@@ -187,7 +190,11 @@ export function PokemonWorld() {
     <div className={styles.shell}>
       <div className={styles.stage} style={{ width: VIEW_W * scale, height: VIEW_H * scale }}>
         <div className={styles.screen} style={{ transform: `scale(${scale})` }}>
-          <Overworld player={player.state} banner={mode === 'world' ? banner : undefined} />
+          <Overworld
+            player={player.state}
+            banner={mode === 'world' ? banner : undefined}
+            version={world.version}
+          />
 
           {/* Diorama framing — darkens the edges the way the tilt-shift does. */}
           <div className={styles.vignette} />
