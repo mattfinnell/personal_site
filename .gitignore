@@ -22,3 +22,8 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+
+# Local dev artifacts
+.notes/
+site/.vite/
+site/public/
