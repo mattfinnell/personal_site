@@ -1,5 +1,5 @@
-import { RevealSection } from './RevealSection';
 import styles from './Hero.module.scss';
+import { RevealSection } from './RevealSection';
 
 const RIDGE_POINTS = '0,80 90,58 170,66 250,30 330,44 420,12 500,40 600,26 700,58 800,44 900,72';
 
@@ -10,12 +10,7 @@ export function Hero() {
         <span className={styles.kickerTri} />
         Pacific Northwest · Elev 1,235 m
       </span>
-      <h1 className={styles.heading}>Building things, chasing snow, playing records.</h1>
-      <p className={styles.lede}>
-        Hey, I&apos;m Matt — a fullstack engineer out of the PNW. I map problems into software, ride
-        all-mountain freestyle when the snow&apos;s good, and produce &amp; DJ the rest of the time. Three
-        routes up the same mountain.
-      </p>
+      <h1 className={styles.heading}>Building Apps, Chasing Pow, Bumping Beats.</h1>
       <svg className={styles.ridgeline} viewBox="0 0 900 90" preserveAspectRatio="none">
         <polyline
           className={styles.dash}

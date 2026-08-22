@@ -1,0 +1,74 @@
+.graph {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin-top: 28px;
+  display: block;
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.bg {
+  fill: transparent;
+}
+
+.link {
+  stroke: var(--line-2);
+  fill: none;
+  transition: opacity 0.2s ease;
+}
+
+.arrowHead {
+  fill: var(--ink-soft);
+  opacity: 0.7;
+}
+
+.node {
+  cursor: pointer;
+}
+
+.dim {
+  opacity: 0.15;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  fill: var(--ink-soft);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.labelRoot {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.branchRoot {
+  fill: var(--ink);
+}
+
+.branchFood {
+  fill: var(--rust);
+}
+
+.branchSnowboarding {
+  fill: var(--slate);
+}
+
+.branchSoftwareEngineering {
+  fill: var(--pine);
+}
+
+.branchMusic {
+  fill: var(--ochre);
+}

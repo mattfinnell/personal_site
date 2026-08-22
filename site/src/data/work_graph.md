@@ -1,0 +1,125 @@
+# Work Graph
+
+- Generalist
+  - Food
+    - Italian
+    - Japanese
+    - Thai
+    - Indian
+    - Dive bar food
+  - Snowboarding
+    - Stevens Pass
+      - Corona
+      - Chief
+      - Top Phlight
+      - Lot 4
+      - Goggy Foggle
+    - Snoqualmie
+      - Central
+      - Silverfir
+      - West
+      - Alpental
+    - Schweitzer
+    - Mt.Baker
+      - Table
+      - Herman
+      - Shuksan
+    - 49 Degrees North
+    - Crystal
+    - Mt.Rainier
+      - High Hut
+    - Mt.Hood
+      - Timberline
+      - Meadows
+      - High Cascade
+      - Windells
+      - Wy'East
+      - Trillium Air Strip
+    - Whistler
+      - Garfs
+      - Horstman Glacier
+      - Black Park
+    - Grouse
+    - Revelstoke
+    - Copper
+    - Keystone
+    - Brighton
+  - Software Engineering
+    - Frontend
+      - Typescript
+      - React
+      - REST
+      - GraphQL
+    - Backend
+      - Typescript
+      - Python
+        - Django
+        - FastAPI
+        - Flask
+        - REST
+        - GraphQL
+      - Postgres
+      - Redis
+    - Infra
+      - AWS
+      - Azure
+      - Pulumi
+      - Datadog
+  - Music
+    - Events
+     - Festivals
+      - Electric Forest
+      - APOG
+      - Beyond Wonderland
+      - Sasquatch
+     - Renegades
+     - Open Air
+      - Alki
+      - Gasworks
+      - Gorge Ampetheater
+      - Hiyu
+      - Stevens Pass
+    - DJ'ing
+      - Recordbox
+      - Pioneer
+        - XDJ-RX2
+        - XDJ-RX3
+        - XDJ-AZ
+        - XDJ-XZ
+        - CDJ 2000
+        - CDJ 3000
+        - DJM A9
+        - RMX 1000
+      - Allen & Heath
+        - XONE 96
+      - Open Air Renegades
+        - Gasworks
+      - Events
+        - HIYU
+        - NAF
+        - Gasworks
+        - Mirra
+    - Production
+      - Music Theory
+      - Sound Design
+        - Fourier + Laplace Transforms
+        - Subtractive Synthesis
+        - FM Synthesis
+      - Analog Synths
+        - Modular Devices
+          - Erica Synths
+        - Monophonic
+          - Moog Grandmother
+          - Korg MS20
+          - ARP 2600
+          - Korg Minilogue
+        - Polyphonic
+          - Sequential Circuits Prophet6
+          - Roland Juno 106
+          - Roland Jupiter 8
+      - Ableton
+      - FL Studio
+      - Audacity
+      -
+      - Kilohearts tools
+      - Serum

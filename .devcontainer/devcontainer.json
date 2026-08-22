@@ -18,6 +18,7 @@
     "ghcr.io/devcontainers-extra/features/pre-commit:2": {},
     "ghcr.io/devcontainers-extra/features/pnpm:2": {},
     "ghcr.io/devcontainers-extra/features/typescript:2": {}
+
   },
 
   "initializeCommand": "bash .devcontainer/initialize.sh",
@@ -44,8 +45,10 @@
         "redhat.vscode-yaml",        // YAML
         "mikestead.dotenv",          // .env syntax highlighting
         "gruntfuss.todo-tree",       // TODO/FIXME tracking
-        "anthropic.claude-code"      // Claude
+        "anthropic.claude-code",      // Claude
+        "bierner.markdown-emoji"
       ],
+
       "settings": {
         // format + organize imports on every save
         "editor.formatOnSave": true,

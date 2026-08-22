@@ -1,0 +1,3 @@
+name: personal-site-infra
+runtime: nodejs
+description: AWS infra (S3 + CloudFront) for hosting the personal site
